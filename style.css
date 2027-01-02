@@ -102,9 +102,9 @@ button:disabled{cursor:default}
 #say{grid-area:say;min-height:44px;display:flex;align-items:center;font-size:20px;line-height:1.25;font-weight:700}
 #say span{display:inline}
 #hand{grid-area:hand;display:flex;gap:12px;padding-top:8px}
-#hand .cd,#hand .gap{flex:1 1 0;max-width:132px;height:118px;transition:transform .14s}
+#hand .cd,#hand .gap{flex:1 1 0;max-width:132px;height:118px;transition:transform .14s,opacity .14s}
 #hand .gap{border:2px dashed rgba(29,39,66,.38);border-radius:9px}
-#hand.rest .cd{transform:translateY(22px)}
+#hand.rest .cd{opacity:.62}
 #hand .cd[aria-pressed=true]{transform:translateY(-10px);outline:4px solid var(--ink);outline-offset:0}
 #hand .cd.hint{animation:nudge .7s ease-in-out infinite alternate}
 @keyframes nudge{from{box-shadow:0 0 0 2px var(--ink)}to{box-shadow:0 0 0 9px var(--ink);transform:translateY(-7px)}}
@@ -197,7 +197,6 @@ button:disabled{cursor:default}
   #say{font-size:16px;line-height:1.22;min-height:40px}
   #hand{gap:5px;padding-top:6px}#hand .cd,#hand .gap{height:82px}
   .cd{border-width:3px}.cd .no{font-size:40px;left:5px;top:1px}.cd .lb{font-size:13px;left:5px;bottom:4px}#hand .cd .sym{width:15px;height:17px;right:4px;top:39px;bottom:auto}
-  #hand.rest{overflow:hidden}#hand.rest .cd{transform:translateY(12px)}
   .cd .tag{font-size:16px;padding:4px 5px 3px;right:-4px;top:-10px}
   #act{flex-direction:row;align-items:center;padding:0}#go{min-height:50px;font-size:23px}#act p{order:-1;flex:0 1 auto;font-size:14px}
   #stage{padding:10px 12px;gap:14px}

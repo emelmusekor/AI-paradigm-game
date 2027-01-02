@@ -49,7 +49,7 @@
       c.className = 'st' + (has ? ' has' : '') + (added === id && state.round + state.claimedEvents.length > 1 ? ' in' : ''); c.dataset.id = id;
       put(c, stampHTML(e, can, sel?.paradigm));
     });
-    box.classList.toggle('pick', !!pend); box.classList.toggle('lead', coach === 1); $('#hand').classList.toggle('rest', state.phase === 'resolution'); $('#app').classList.toggle('done', state.phase === 'finished'); added = '';
+    box.classList.toggle('pick', !!pend); box.classList.toggle('lead', coach === 1 && !!box.querySelector('.slot.end')); $('#hand').classList.toggle('rest', state.phase === 'resolution'); $('#app').classList.toggle('done', state.phase === 'finished'); added = '';
     // 네 사람
     put($('#pls'), state.players.map(p => {
       const q = state.resolutionQueue.findIndex(x => x.playerId === p.id), item = state.resolutionQueue[q], used = q < state.activeTurnIndex, sc = shown[p.id] ?? p.score;
@@ -111,8 +111,8 @@
       if (!item) { turn = null; advanceResolution(); break; }
       const p = playerById(item.playerId), legal = legalPlacements(p.id, item.cardId), spot = `.pl[data-p="${p.id}"] .pc`; turn = p.id; fresh = null; let pl;
       if (p.kind === 'human' && legal.length) {
-        advanceResolution(); const win = legal.some(x => { const e = eventBy(x.eventId); return left(e).length === 1; });
-        tell(coach === 1 ? `내 수가 ${item.number}이라 먼저 놓아요. 점수가 적힌 칸을 누르세요.` : win ? '내 차례예요. 점수가 적힌 칸을 채우면 우표를 가져와요.' : '내 차례예요. 빛나는 칸 하나를 누르세요.');
+        const lead = coach === 1 && state.activeTurnIndex === 0, win = legal.some(x => left(eventBy(x.eventId)).length === 1); advanceResolution();
+        tell((lead ? `내 수가 ${item.number}${/[2459]$/.test(item.number) ? '라' : '이라'} 먼저 놓아요. ` : '내 차례예요. ') + (!win ? '빛나는 칸 하나를 누르세요.' : lead ? '점수가 적힌 칸을 누르세요.' : '점수가 적힌 칸을 채우면 우표를 가져와요.'));
         const el = document.querySelector('.slot.ok'), b = el && rect(el); if (b && (b.top < 0 || b.bottom > rect('#dock').top)) el.scrollIntoView({block: 'center', behavior: 'smooth'});
         pl = await new Promise(r => { slotPick = r; }); slotPick = null; if (me !== run) return;
       } else if (legal.length) { paint(); await wait(220); pl = bestPlacement(p.id, item.cardId); }
