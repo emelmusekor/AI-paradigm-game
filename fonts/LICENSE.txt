@@ -1,0 +1,9 @@
+이 폴더의 글꼴은 아래 글꼴에서 이 사이트에 쓰는 글자만 골라 담은 것입니다. SIL Open Font License 1.1 을 따릅니다.
+These are subsets of the fonts below, distributed under the SIL Open Font License, Version 1.1.
+
+Do Hyeon Regular (dohyeon.woff2)
+  Copyright 2018 The Do Hyeon Project Authors
+IBM Plex Sans KR Medium, Bold (plex-500.woff2, plex-700.woff2)
+  Copyright 2018 IBM Corp. All rights reserved.
+
+  https://openfontlicense.org
